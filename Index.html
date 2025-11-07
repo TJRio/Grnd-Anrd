@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillio - Unlock Your Full IT Potential</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* General Styles */
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #1a1a2e; color: #fff; overflow-x: hidden; transition: background-color 0.4s, color 0.4s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background-color: #161625; }
+        .logo { font-size: 24px; font-weight: bold; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { text-decoration: none; color: #fff; font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover { color: #8A2BE2; }
+        .cta-button { background-color: #8A2BE2; color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: 500; transition: background-color 0.3s; }
+        .cta-button:hover { background-color: #6a1b9a; }
+        .hero { display: flex; align-items: center; justify-content: space-between; padding: 80px 0; }
+        .hero-content { max-width: 50%; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; }
+        .hero p { font-size: 18px; margin-bottom: 30px; }
+        .hero-image { max-width: 45%; }
+        .hero-image img { width: 100%; border-radius: 10px; object-fit: cover; max-height: 400px; }
+        .featured-section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 36px; margin-bottom: 50px; }
+        .class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .class-card { background-color: #161625; padding: 30px; border-radius: 10px; text-align: center; transition: transform 0.3s, background-color 0.4s; }
+        .class-card:hover { transform: translateY(-10px); }
+        .class-card i { font-size: 48px; color: #8A2BE2; margin-bottom: 20px; }
+        .class-card h3 { font-size: 24px; margin-bottom: 15px; }
+        
+        /* New Ad Section Styles */
+        .ad-section { padding: 60px 0; }
+        .ad-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #161625;
+            border-radius: 10px;
+            text-align: center;
+            transition: background-color 0.4s;
+        }
+
+        .testimonials { padding: 80px 0; background-color: #161625; }
+        .testimonial-card { background-color: #1a1a2e; padding: 40px; border-radius: 10px; max-width: 800px; margin: 0 auto; text-align: center; transition: background-color 0.4s; }
+        .testimonial-card p { font-size: 18px; font-style: italic; margin-bottom: 20px; }
+        .testimonial-author { font-weight: bold; }
+        footer { background-color: #161625; padding: 40px 0; }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; }
+        .footer-links ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        .footer-links ul li { margin-left: 20px; }
+        .footer-links a { text-decoration: none; color: #fff; }
+        .social-media a { color: #fff; margin-left: 15px; font-size: 20px; }
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 100; display: flex; align-items: center; justify-content: center; }
+        .theme-switch-wrapper { display: flex; align-items: center; margin: 0 20px; }
+        .theme-switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .4s; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+        input:checked + .slider { background-color: #8A2BE2; }
+        input:checked + .slider:before { transform: translateX(26px); }
+        .slider.round { border-radius: 34px; }
+        .slider.round:before { border-radius: 50%; }
+        body.light-mode { background-color: #f0f2f5; color: #1c1e21; }
+        body.light-mode header, body.light-mode footer, body.light-mode .testimonials { background-color: #ffffff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        body.light-mode .class-card, body.light-mode .testimonial-card, body.light-mode .ad-container { background-color: #ffffff; color: #1c1e21; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
+        body.light-mode .logo, body.light-mode nav ul li a, body.light-mode .footer-links a, body.light-mode .social-media a, body.light-mode .section-title, body.light-mode h1, body.light-mode h2, body.light-mode h3 { color: #1c1e21; }
+        body.light-mode nav ul li a:hover { color: #8A2BE2; }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">Skillio</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round"></div>
+            </label>
+        </div>
+        <a href="#" class="cta-button">Get Started</a>
+    </header>
+
+    <section class="hero container">
+        <div class="hero-content">
+            <h1>Unlock Your Full IT Potential with Skillio's Courses.</h1>
+            <p>Explore our gallery of projects and get inspired. Start your learning journey with us today!</p>
+            <a href="gallery.html" class="cta-button">View Gallery</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Woman working on a laptop with code">
+        </div>
+    </section>
+
+    <section class="featured-section container">
+        <h2 class="section-title">Our Popular Classes</h2>
+        <div class="class-grid">
+             <div class="class-card"> <i class="fas fa-palette"></i> <h3>Graphic Design</h3></div>
+             <div class="class-card"> <i class="fas fa-desktop"></i> <h3>UI/UX Design</h3></div>
+             <div class="class-card"> <i class="fas fa-code"></i> <h3>Web Development</h3></div>
+             <div class="class-card"> <i class="fas fa-mobile-alt"></i> <h3>Mobile App Development</h3></div>
+        </div>
+    </section>
+
+    <!-- ========= START: ADVERTISEMENT SECTION ========= -->
+    <section class="ad-section">
+        <div class="container">
+            <h2 class="section-title">Advertisement</h2>
+            <div class="ad-container">
+                <!--Begin: Star-Clicks.com HTML Code-->
+                <script type='text/javascript' src='https://www.star-clicks.com/secure/ads.php?pid=50424902451430068'></script>
+                <!-- End: Star-Clicks.com -->
+            </div>
+        </div>
+    </section>
+    <!-- ========= END: ADVERTISEMENT SECTION ========= -->
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What our alumni say about us</h2>
+            <div class="testimonial-card">
+                <p>"The best investment in my career! Choosing Skillio was the best decision I made. The hands-on projects boosted my confidence and helped me land multiple job offers."</p>
+                <div class="testimonial-author">- Emily Rodriguez</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">Skillio</div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="social-media">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/237696276233" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="theme-toggle.js"></script>
+</body>
+</html>

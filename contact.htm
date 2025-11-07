@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Skillio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #1a1a2e; color: #fff; overflow-x: hidden; transition: background-color 0.4s, color 0.4s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background-color: #161625; }
+        .logo { font-size: 24px; font-weight: bold; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { text-decoration: none; color: #fff; font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover { color: #8A2BE2; }
+        .cta-button { background-color: #8A2BE2; color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: 500; transition: background-color 0.3s; }
+        .cta-button:hover { background-color: #6a1b9a; }
+        .page-banner { background-color: #161625; padding: 60px 0; text-align: center; }
+        .page-banner h1 { font-size: 42px; margin: 0; }
+        .contact-section { padding: 80px 0; }
+        .contact-wrapper { display: flex; gap: 50px; background-color: #161625; padding: 40px; border-radius: 10px; transition: background-color 0.4s; }
+        .contact-form { flex: 2; }
+        .contact-form h2, .contact-info h2 { font-size: 28px; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 15px; border-radius: 5px; border: 1px solid #444; background-color: #1a1a2e; color: #fff; font-size: 16px; box-sizing: border-box; }
+        .form-group textarea { resize: vertical; min-height: 150px; }
+        .submit-button { background-color: #8A2BE2; color: #fff; padding: 15px 30px; border-radius: 5px; text-decoration: none; font-weight: 500; border: none; cursor: pointer; font-size: 16px; transition: background-color 0.3s; }
+        .submit-button:hover { background-color: #6a1b9a; }
+        .contact-info { flex: 1; }
+        .info-item { display: flex; align-items: center; margin-bottom: 25px; }
+        .info-item i { font-size: 24px; color: #8A2BE2; margin-right: 20px; width: 40px; text-align: center; }
+        footer { background-color: #161625; padding: 40px 0; }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; }
+        .footer-links ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        .footer-links ul li { margin-left: 20px; }
+        .footer-links a { text-decoration: none; color: #fff; }
+        .social-media a { color: #fff; margin-left: 15px; font-size: 20px; }
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 100; display: flex; align-items: center; justify-content: center; }
+        .theme-switch-wrapper { display: flex; align-items: center; margin: 0 20px; }
+        .theme-switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .4s; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+        input:checked + .slider { background-color: #8A2BE2; }
+        input:checked + .slider:before { transform: translateX(26px); }
+        .slider.round { border-radius: 34px; }
+        .slider.round:before { border-radius: 50%; }
+        body.light-mode { background-color: #f0f2f5; color: #1c1e21; }
+        body.light-mode header, body.light-mode footer, body.light-mode .page-banner { background-color: #ffffff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        body.light-mode .contact-wrapper { background-color: #ffffff; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
+        body.light-mode .logo, body.light-mode nav ul li a, body.light-mode .footer-links a, body.light-mode .social-media a, body.light-mode h1, body.light-mode h2 { color: #1c1e21; }
+        body.light-mode nav ul li a:hover { color: #8A2BE2; }
+        body.light-mode .form-group input, body.light-mode .form-group textarea { background-color: #e9ebee; color: #1c1e21; border: 1px solid #dddfe2; }
+        @media (max-width: 768px) { .contact-wrapper { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">Skillio</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round"></div>
+            </label>
+        </div>
+        <a href="#" class="cta-button">Get Started</a>
+    </header>
+
+    <section class="page-banner">
+        <div class="container"><h1>Get in Touch</h1></div>
+    </section>
+
+    <section class="contact-section container">
+        <div class="contact-wrapper">
+            <div class="contact-form">
+                <h2>Send Us a Message</h2>
+                <form>
+                    <div class="form-group"><input type="text" name="name" placeholder="Your Name" required></div>
+                    <div class="form-group"><input type="email" name="email" placeholder="Your Email" required></div>
+                    <div class="form-group"><input type="text" name="subject" placeholder="Subject" required></div>
+                    <div class="form-group"><textarea name="message" placeholder="Your Message" required></textarea></div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i><p>123 Tech Avenue, Suite 100<br>Silicon Valley, CA 94000</p></div>
+                <div class="info-item"><i class="fas fa-envelope"></i><p>contact@skillio.com</p></div>
+                <div class="info-item"><i class="fas fa-phone-alt"></i><p>+1 (123) 456-7890</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">Skillio</div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="social-media">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/237696276233" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="theme-toggle.js"></script>
+</body>
+</html>

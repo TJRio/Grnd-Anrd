@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Skillio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #1a1a2e; color: #fff; overflow-x: hidden; transition: background-color 0.4s, color 0.4s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background-color: #161625; }
+        .logo { font-size: 24px; font-weight: bold; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { text-decoration: none; color: #fff; font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover { color: #8A2BE2; }
+        .cta-button { background-color: #8A2BE2; color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: 500; transition: background-color 0.3s; }
+        .cta-button:hover { background-color: #6a1b9a; }
+        .page-banner { background-color: #161625; padding: 60px 0; text-align: center; }
+        .page-banner h1 { font-size: 42px; margin: 0; }
+        .gallery-section { padding: 80px 20px; }
+        .gallery-grid {
+            column-count: 4;
+            column-gap: 20px;
+        }
+        .gallery-item {
+            margin-bottom: 20px;
+            break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+        }
+        footer { background-color: #161625; padding: 40px 0; }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; }
+        .footer-links ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        .footer-links ul li { margin-left: 20px; }
+        .footer-links a { text-decoration: none; color: #fff; }
+        .social-media a { color: #fff; margin-left: 15px; font-size: 20px; }
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 100; display: flex; align-items: center; justify-content: center; }
+        .theme-switch-wrapper { display: flex; align-items: center; margin: 0 20px; }
+        .theme-switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .4s; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+        input:checked + .slider { background-color: #8A2BE2; }
+        input:checked + .slider:before { transform: translateX(26px); }
+        .slider.round { border-radius: 34px; }
+        .slider.round:before { border-radius: 50%; }
+        body.light-mode { background-color: #f0f2f5; color: #1c1e21; }
+        body.light-mode header, body.light-mode footer, body.light-mode .page-banner { background-color: #ffffff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        body.light-mode .logo, body.light-mode nav ul li a, body.light-mode .footer-links a, body.light-mode .social-media a, body.light-mode h1 { color: #1c1e21; }
+        body.light-mode nav ul li a:hover { color: #8A2BE2; }
+        
+        /* Responsive Masonry Grid */
+        @media (max-width: 1200px) { .gallery-grid { column-count: 3; } }
+        @media (max-width: 768px) { .gallery-grid { column-count: 2; } }
+        @media (max-width: 480px) { .gallery-grid { column-count: 1; } }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">Skillio</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round"></div>
+            </label>
+        </div>
+        <a href="#" class="cta-button">Get Started</a>
+    </header>
+
+    <section class="page-banner">
+        <div class="container"><h1>Our Project Gallery</h1></div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Woman coding on a laptop"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=600" alt="UI design mockups on a computer screen"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Close-up of code on a screen"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Team of developers collaborating"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Graphic designer's creative workspace"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Business team in a meeting"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern home office setup"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/270404/pexels-photo-270404.jpeg?auto=compress&cs=tinysrgb&w=600" alt="HTML code for web design"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Two programmers working together"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Laptop with digital marketing charts"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Diverse team working on laptops"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/416405/pexels-photo-416405.jpeg?auto=compress&cs=tinysrgb&w=600" alt="UX designer sketching wireframes"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">Skillio</div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="social-media">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/237696276233" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="theme-toggle.js"></script>
+</body>
+</html>
